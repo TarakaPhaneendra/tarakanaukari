@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Suite">
+
+	<parameter name="browser" value="chrome" />
+	<parameter name="environment" value="Test" />
+
+	<listeners>
+		<listener class-name="utilities.ExtentReportManager" />
+	</listeners>
+
+	<test name="Test" thread-count="5" verbose="2"
+		preserve-order="true">
+
+		<classes>
+
+			<class name="testscripts.LoginScript">
+				<methods>
+					<include name="login" />
+				</methods>
+			</class>
+
+			<class name="testscripts.ProfileScript">
+				<methods>
+					<include name="profile" />
+				</methods>
+			</class>
+			<class name="testscripts.UploadFileScript">
+				<methods>
+					<include name="fileupload" />
+				</methods>
+			</class>
+			
+		</classes>
+
+	</test>
+</suite>
